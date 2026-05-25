@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ketaki Pathak — ESG & Sustainability Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #4a6741;
+    --sage-light: #7a9e72;
+    --sage-pale: #edf2eb;
+    --sage-mid: #c4d8bc;
+    --earth: #8b6f47;
+    --earth-light: #c4a882;
+    --cream: #faf8f3;
+    --cream-dark: #f0ece2;
+    --ink: #1a1a18;
+    --ink-mid: #3d3d38;
+    --ink-soft: #6e6e67;
+    --ink-faint: #a8a89f;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sage-mid);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--sage-pale) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage-mid);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--earth);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sage);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover { background: var(--sage-light); transform: translateY(-1px); }
+
+  .hero-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sage);
+    padding: 13px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-left: 0.5rem;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--sage-mid);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--sage);
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .stat-label strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  /* SECTION BASE */
+  section { padding: 5rem 3rem; }
+  section:nth-child(even) { background: var(--cream-dark); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--sage-mid);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(74,103,65,0.12);
+  }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--sage-pale);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-icon svg { width: 20px; height: 20px; stroke: var(--sage); fill: none; stroke-width: 1.5; }
+
+  .service-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline {
+    max-width: 800px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--sage-mid);
+  }
+
+  .timeline-item {
+    padding-left: 2rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--sage);
+    border: 2px solid var(--cream-dark);
+  }
+
+  .timeline-period {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-role {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .timeline-org {
+    font-size: 13px;
+    color: var(--earth);
+    margin-bottom: 0.6rem;
+    font-style: italic;
+  }
+
+  .timeline-detail {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--sage-mid);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--sage);
+  }
+
+  .cert-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .cert-year {
+    font-size: 11px;
+    color: var(--sage-light);
+    margin-top: 6px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  /* EXPERTISE PILLS */
+  .expertise-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .expertise-pill {
+    background: var(--white);
+    border: 1px solid var(--sage-mid);
+    color: var(--ink-mid);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 400;
+    transition: background 0.2s, color 0.2s;
+    cursor: default;
+  }
+
+  .expertise-pill.highlight {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+    font-weight: 500;
+  }
+
+  .expertise-pill:hover {
+    background: var(--sage-pale);
+    border-color: var(--sage);
+    color: var(--sage);
+  }
+
+  /* WHY ME */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 800px;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .why-text strong {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .why-text span {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--sage) !important;
+    color: white;
+    text-align: center;
+  }
+
+  .contact-section .section-label { color: var(--sage-mid); }
+  .contact-section .section-heading { color: white; }
+  .contact-section .section-sub { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 2.5rem; }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--sage);
+    padding: 13px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 6px;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s;
+  }
+
+  .contact-btn:hover { opacity: 0.9; }
+
+  .contact-btn.outline {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .contact-btn.outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--ink-faint);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* DIVIDER */
+  .leaf-divider {
+    text-align: center;
+    font-size: 20px;
+    color: var(--sage-mid);
+    margin: 0;
+    padding: 1rem 0;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 80px 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-right { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Ketaki Pathak</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#certifications">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">ESG &amp; Sustainability Consultant</div>
+    <h1 class="hero-name">Ketaki<br><em>Pathak</em></h1>
+    <p class="hero-title">Turning sustainability requirements into business transformation</p>
+    <p class="hero-bio">I help European SMEs navigate GHG accounting, ESG reporting, and B Corp certification — combining hands-on verification experience with deep knowledge of EU frameworks including CSRD, ECGT directive, and the ESRS.</p>
+    <div>
+      <a href="#contact" class="hero-cta">Work with me</a>
+      <a href="#services" class="hero-cta-secondary">See my services →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">
+        <strong>Years in sustainability</strong>
+        ESG reporting, GHG accounting, and B Corp verification
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">
+        <strong>European markets served</strong>
+        Italy, France, Spain, and the UK
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">
+        <strong>Core service areas</strong>
+        GHG · ESG Reporting · B Corp · ECGT · DPP
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">
+        <strong>Languages</strong>
+        English · Italian · Japanese (JLPT N3) · Hindi · Marathi
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I offer</div>
+  <h2 class="section-heading">Services</h2>
+  <p class="section-sub">Focused sustainability consulting for SMEs that need expert guidance without the overhead of a full-time hire.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5-5-4 4-3-3"/></svg>
+      </div>
+      <div class="service-name">GHG Accounting &amp; Carbon Footprint</div>
+      <div class="service-desc">Scope 1, 2 &amp; 3 calculations aligned with the GHG Protocol and ISO 14064. Currently developing supply chain carbon methodologies for fashion brands, including EU REACH and chemical compliance checks.</div>
+      <div class="service-tags">
+        <span class="tag">GHG Protocol</span>
+        <span class="tag">ISO 14064</span>
+        <span class="tag">Scope 3</span>
+        <span class="tag">Supply Chain</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="service-name">ESG &amp; Sustainability Reporting</div>
+      <div class="service-desc">Impact reports and ESG disclosures built for transparency and regulatory compliance. Aligned with ESRS, CSRD, and international standards. Suitable for stakeholder communication and investor requirements.</div>
+      <div class="service-tags">
+        <span class="tag">CSRD</span>
+        <span class="tag">ESRS</span>
+        <span class="tag">Impact Reports</span>
+        <span class="tag">Disclosure</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="service-name">B Corp Certification Support</div>
+      <div class="service-desc">End-to-end guidance from the B Impact Assessment through to verification. Backed by hands-on experience as a verifier with To-Cert (official B Lab partner), supporting SMEs across Italy, France, Spain, and the UK.</div>
+      <div class="service-tags">
+        <span class="tag">B Impact Assessment</span>
+        <span class="tag">B Lab Partner</span>
+        <span class="tag">Verification</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="service-name">ECGT / Green Claims Compliance</div>
+      <div class="service-desc">Advisory to align your sustainability communications with the EU's Green Claims Directive before it becomes binding. Avoid greenwashing liability and build credible, evidence-based claims.</div>
+      <div class="service-tags">
+        <span class="tag">ECGT</span>
+        <span class="tag">Green Claims</span>
+        <span class="tag">Anti-greenwashing</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="service-name">Digital Product Passport (DPP)</div>
+      <div class="service-desc">Data structuring and compliance support to prepare your products for incoming EU DPP obligations. Especially relevant for fashion, textile, and consumer product brands entering European markets.</div>
+      <div class="service-tags">
+        <span class="tag">DPP</span>
+        <span class="tag">EU Regulation</span>
+        <span class="tag">Fashion &amp; Textiles</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="service-name">Sustainability Strategy &amp; CSR Advisory</div>
+      <div class="service-desc">Help integrating sustainability thinking into your business model — from materiality assessments to stakeholder engagement and long-term ESG roadmaps tailored to your sector and size.</div>
+      <div class="service-tags">
+        <span class="tag">Strategy</span>
+        <span class="tag">CSR</span>
+        <span class="tag">Materiality</span>
+        <span class="tag">SMEs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-label">Areas of knowledge</div>
+  <h2 class="section-heading">Expertise</h2>
+  <p class="section-sub">Frameworks, standards, and tools I work with regularly.</p>
+
+  <div class="expertise-cloud">
+    <span class="expertise-pill highlight">GHG Protocol</span>
+    <span class="expertise-pill highlight">ISO 14064</span>
+    <span class="expertise-pill highlight">CSRD</span>
+    <span class="expertise-pill highlight">ESRS</span>
+    <span class="expertise-pill highlight">B Corp / B Impact Assessment</span>
+    <span class="expertise-pill">ESG Reporting</span>
+    <span class="expertise-pill">Carbon Accounting</span>
+    <span class="expertise-pill">EU REACH</span>
+    <span class="expertise-pill">Green Claims Directive (ECGT)</span>
+    <span class="expertise-pill">Digital Product Passport</span>
+    <span class="expertise-pill">Circular Economy</span>
+    <span class="expertise-pill">Scope 1, 2 &amp; 3 Emissions</span>
+    <span class="expertise-pill">ISO 19011</span>
+    <span class="expertise-pill">Data Verification</span>
+    <span class="expertise-pill">Environmental Impact Assessment</span>
+    <span class="expertise-pill">Sustainability Strategy</span>
+    <span class="expertise-pill">UN SDGs</span>
+    <span class="expertise-pill">Renewable Energy</span>
+    <span class="expertise-pill">Climate Policy Analysis</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Professional background</div>
+  <h2 class="section-heading">Experience</h2>
+  <p class="section-sub">A career built progressively across sustainability practice, verification, and international fieldwork.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jan 2026 – Present</div>
+      <div class="timeline-role">ESG &amp; Sustainability Consultant</div>
+      <div class="timeline-org">Freelancer.com · EMEA</div>
+      <div class="timeline-detail">Supporting European SMEs with ESG reports, GHG accounting, and B Corp certification journeys. Developing carbon footprint methodologies for a UK fashion startup, including supply chain Scope 3 analysis, EU REACH compliance, and Digital Product Passport preparation.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Mar 2025 – Nov 2025</div>
+      <div class="timeline-role">ESG Data Verification Analyst</div>
+      <div class="timeline-org">To-Cert · B Lab Partner</div>
+      <div class="timeline-detail">Specialised in sustainability data verification and ESG performance assessment for B Corp certification. Worked across Environment, Social, Governance, Customer, and Worker impact areas with Italian, French, Spanish, and UK SMEs. Focused on European and country-specific Italian requirements.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Sep 2024 – Nov 2024</div>
+      <div class="timeline-role">Sustainability Intern</div>
+      <div class="timeline-org">Ollum · Italy</div>
+      <div class="timeline-detail">ESG reporting and sustainability action plans aligned with EU frameworks (ESRS, CSRD). Introduced to carbon management initiatives and strategies to measure and reduce environmental impact.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jun 2024 – Aug 2024</div>
+      <div class="timeline-role">Renewable Energy Project — Field Volunteer</div>
+      <div class="timeline-org">Technical Solidarity · Nepal</div>
+      <div class="timeline-detail">Study-abroad project on renewable energy in rural communities. Supported installation of mini-grid photovoltaic systems and residential biogas systems at two rural schools. Engaged with UNDP and Kathmandu University on sustainable energy access and clean cooking solutions.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Oct 2023 – Oct 2024</div>
+      <div class="timeline-role">Master's Degree — Sustainability &amp; Circular Bioeconomy</div>
+      <div class="timeline-org">Rome Business School · Rome, Italy</div>
+      <div class="timeline-detail">Specialisation in sustainability management, circular economy, international environmental law, energy management technology, and EU climate governance frameworks.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials &amp; qualifications</div>
+  <h2 class="section-heading">Certifications</h2>
+  <p class="section-sub">Formally verified expertise across GHG accounting, auditing, and EU sustainability regulation.</p>
+
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-name">Lead Verifier Training — GHG Accounting</div>
+      <div class="cert-issuer">Bureau Veritas · ISO 14064-1, 14064-2 &amp; 14064-3</div>
+      <div class="cert-year">March 2026 · ID: GHG/116/26/575/A/18</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">ISO 19011:2018 — Auditing Management Systems</div>
+      <div class="cert-issuer">ESG Business Institute</div>
+      <div class="cert-year">October 2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">CSRD Fundamentals</div>
+      <div class="cert-issuer">Sustainability Reporting Institute</div>
+      <div class="cert-year">January 2025 · ID: 6627c0c8…</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">IELTS — International English Language Testing</div>
+      <div class="cert-issuer">IELTS Official</div>
+      <div class="cert-year">February 2023</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Japanese Language Proficiency Test N3</div>
+      <div class="cert-issuer">The Japan Foundation</div>
+      <div class="cert-year">February 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WORK WITH ME -->
+<section id="why">
+  <div class="section-label">My edge</div>
+  <h2 class="section-heading">Why work with me</h2>
+  <p class="section-sub">The combination that makes me effective for European SMEs navigating sustainability.</p>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Verified B Corp experience</strong>
+        <span>I've sat on both sides — supporting companies and verifying their data as a B Lab partner analyst. I know what assessors look for.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>EU regulatory fluency</strong>
+        <span>Deep knowledge of CSRD, ESRS, ECGT, and the Digital Product Passport — frameworks that are actively reshaping European business obligations.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Cross-border SME experience</strong>
+        <span>Worked with companies in Italy, France, Spain, and the UK — familiar with country-specific nuances, not just generic framework guidance.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Multilingual communication</strong>
+        <span>English, Italian, Japanese, Hindi, and Marathi — able to work seamlessly with international stakeholders across EU, Asia-Pacific, and South Asian contexts.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Global South supply chain perspective</strong>
+        <span>My background in India and direct experience in developing economies gives me a unique advantage in understanding Scope 3 supply chain dynamics — critical for brands sourcing from Asia and the Global South.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>International client experience</strong>
+        <span>Worked and volunteered with clients and organisations from the US, Japan, and across Europe — bringing a truly cross-cultural approach to sustainability consulting.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Real fieldwork background</strong>
+        <span>From renewable energy installations in Nepal to mountain environmental education — sustainability isn't just compliance to me, it's a long-standing commitment.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div class="why-text">
+        <strong>Bureau Veritas certified</strong>
+        <span>Lead Verifier certification in GHG Accounting — one of the gold-standard credentials for credible carbon data work.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Let's talk</div>
+  <h2 class="section-heading">Ready to start your sustainability journey?</h2>
+  <p class="section-sub">Whether you're exploring B Corp, need a GHG calculation, or want to get ahead of CSRD obligations — I'd love to hear from you.</p>
+  <div>
+    <a href="mailto:ketaki.pathak1996@gmail.com" class="contact-btn">📧 Email me</a>
+    <a href="https://linkedin.com/in/ketaki-pathak-524b73155" class="contact-btn outline" target="_blank">LinkedIn →</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ketaki Pathak · ESG &amp; Sustainability Consultant · Turin, Italy
+</footer>
+
+</body>
+</html>
